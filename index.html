@@ -17,7 +17,7 @@
 <meta property="og:image:alt" content="SmartKav – כל ההסעות של השבוע. בחמש דקות.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://ab-dp.github.io/smartkav/og.jpg?v=2">
-<meta name="theme-color" content="#0E1116">
+<meta name="theme-color" content="#0B0D11">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1116'/%3E%3Cpath d='M10 32H24' stroke='%23FFB000' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='38' cy='32' r='12' fill='%23FFB000' stroke='%23F6F4EF' stroke-width='5'/%3E%3C/svg%3E">
 <script>
 (function(){
@@ -29,6 +29,15 @@
   window.__skStill = !!window.__skA11y.m.still;
   for (var k in window.__skA11y.m) if (window.__skA11y.m[k]) h.classList.add('a11y-' + k);
   if (r && 'scrollRestoration' in history) history.scrollRestoration = 'manual';
+  // the hero's entrance: the copy around the headline waits hidden (layout kept) until the motion script takes it over,
+  // so a slow network never shows it, hides it and fades it back in. The headline and the line under it are there from
+  // the first paint (the page's largest text: hiding them held the first meaningful paint back by most of a second on a
+  // phone); the stamp, the buttons, the reel and the facts row rise in around them.
+  // Never under reduced motion or "stop animations"; if the motion script is late or never comes, it all shows anyway.
+  if (!window.__skStill && !(window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)){
+    h.classList.add('enter');
+    setTimeout(function(){ h.classList.remove('enter'); }, 2500);
+  }
 })();
 </script>
 <script>if ("scrollRestoration" in history && !location.hash && !window.__skRestore) history.scrollRestoration = "manual";</script>
@@ -96,7 +105,11 @@ h1 b,.moment h2 b{font-weight:500}
 /* small text over the film reads at 400; the display sizes stay light */
 .ntf,.scr,.lscr,.reqs li,.rides small,.chips li,.calm p,.push p,.toast{font-weight:400} /* the app mockups read like the app */
 .proof ul,.facts,.results span,.quote figcaption,.story,.sig small,.wa,.legal,.foot,.faq p,.nclock,.unread,.field label{font-weight:500} /* small text over the film, firm and clear */
-.lede{font-size:17px;line-height:1.7;font-weight:400;color:var(--fg-2);max-width:31em;margin:20px 0 0}
+.lede{font-size:17px;line-height:1.7;font-weight:400;color:var(--fg-2);max-width:31em;margin:20px 0 0;text-wrap:pretty} /* no word left alone on the last line */
+/* the hero's copy before its entrance (see the first script in the head): hidden, its room kept */
+html.enter .hero .stamp,html.enter .hero .acts,html.enter .reel,html.enter .proof{visibility:hidden}
+/* a section reached by an in-page link takes the focus (for the keyboard's next Tab), without a ring round all of it */
+section[tabindex="-1"]:focus{outline:none}
 @media (min-width:1024px){.lede{font-size:19px;line-height:1.62}.facts{font-size:16px}.results span{font-size:16px}}
 .stamp{display:flex;align-items:center;gap:12px;margin:0 0 22px;font-size:13px;font-weight:400;letter-spacing:.14em;color:var(--signal)}
 .stamp::before{content:"";flex:none;width:28px;height:1px;background:var(--signal);opacity:.9} /* the logo's line, leading into the hour */
@@ -109,22 +122,25 @@ h1 b,.moment h2 b{font-weight:500}
   background:var(--signal);color:#14120D;
   box-shadow:0 18px 40px -18px rgba(255,176,0,.5),0 10px 24px -14px rgba(0,0,0,.7);
   font:500 15.5px/1 var(--sans);letter-spacing:.01em;text-decoration:none;border:0;cursor:pointer;
-  transition:background .45s var(--ease-out),color .45s var(--ease-out),box-shadow .45s var(--ease-out),transform .25s var(--ease-out)}
-.btn:hover{background:#FFC23D;color:#14120D;box-shadow:0 20px 44px -16px rgba(255,176,0,.6),0 12px 26px -14px rgba(0,0,0,.75);transform:translateY(-1px)}
+  transition:background .2s ease,color .2s ease,box-shadow .2s ease,transform .16s var(--ease-out)}
 .btn:active{transform:translateY(0) scale(.985)}
-.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .45s var(--ease-out)}
-.btn:hover svg{transform:translateX(-4px)}
+.btn svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s var(--ease-out)}
+/* hover only where there is a real pointer: on a touch screen a tap left the pill lit and lifted after the jump */
+@media (hover:hover) and (pointer:fine){
+  .btn:hover{background:#FFC23D;color:#14120D;box-shadow:0 20px 44px -16px rgba(255,176,0,.6),0 12px 26px -14px rgba(0,0,0,.75);transform:translateY(-1px)}
+  .btn:hover svg{transform:translateX(-4px)}
+}
 /* the quiet member of the family: the same pill in ivory light, for the way in rather than the call */
 .btn.ghost{color:var(--fg);font-weight:400;background:linear-gradient(180deg,rgba(243,241,236,.08),rgba(243,241,236,.02)),rgba(11,13,17,.36);
   box-shadow:inset 0 0 0 1px var(--line-2),inset 0 1px 0 rgba(243,241,236,.1),0 12px 32px -16px rgba(0,0,0,.7)}
-.btn.ghost:hover{background:rgba(243,241,236,.94);color:#14120D;box-shadow:inset 0 0 0 1px rgba(243,241,236,.94),0 14px 30px -14px rgba(0,0,0,.75)}
+@media (hover:hover) and (pointer:fine){.btn.ghost:hover{background:rgba(243,241,236,.94);color:#14120D;box-shadow:inset 0 0 0 1px rgba(243,241,236,.94),0 14px 30px -14px rgba(0,0,0,.75)}}
 .tlink{font-weight:400;text-decoration:none;color:var(--fg);background:linear-gradient(var(--line-2),var(--line-2)) 100% 100%/100% 1px no-repeat;padding-bottom:4px;transition:background-size var(--t-mid) var(--ease-out),color var(--t-fast)}
 .tlink:hover{background-image:linear-gradient(var(--fg),var(--fg))}
 .acts{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:38px}
 /* the hero's call: the arrow sits in its own small amber ring inside the pill */
 .btn.has-ic{padding-inline:26px 7px;gap:16px}
-.btn .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(20,18,13,.1);box-shadow:inset 0 0 0 1px rgba(20,18,13,.22);transition:transform .45s var(--ease-out),background .3s,box-shadow .3s}
-.btn:hover .ic{background:rgba(20,18,13,.12);box-shadow:inset 0 0 0 1px rgba(20,18,13,.2);transform:translateX(-3px)}
+.btn .ic{flex:none;width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:rgba(20,18,13,.1);box-shadow:inset 0 0 0 1px rgba(20,18,13,.22);transition:transform .2s var(--ease-out),background .2s,box-shadow .2s}
+@media (hover:hover) and (pointer:fine){.btn:hover .ic{background:rgba(20,18,13,.12);box-shadow:inset 0 0 0 1px rgba(20,18,13,.2);transform:translateX(-3px)}}
 .btn .ic svg,.btn:hover .ic svg{transform:none}
 
 /* ===== nav: thin, the clock in the middle ===== */
@@ -141,8 +157,8 @@ h1 b,.moment h2 b{font-weight:500}
 #nclock{display:flex;align-items:center}
 .nclock .dg{display:block;position:relative;overflow:hidden;height:1.3em;line-height:1.3em}
 .nclock .dg span{display:block}
-.nclock .dg .in{animation:dgIn .55s var(--ease-out)}
-.nclock .dg .out{position:absolute;inset:0;animation:dgOut .55s var(--ease-out) forwards}
+.nclock .dg .in{animation:dgIn .28s cubic-bezier(.23,1,.32,1)}
+.nclock .dg .out{position:absolute;inset:0;animation:dgOut .28s cubic-bezier(.23,1,.32,1) forwards}
 @keyframes dgIn{from{transform:translateY(100%);opacity:0}}
 @keyframes dgOut{to{transform:translateY(-100%);opacity:0}}
 /* the night as a line: a hairline under the bar fills from 22:40 to the taxi as the page scrolls */
@@ -156,11 +172,12 @@ h1 b,.moment h2 b{font-weight:500}
 .nav-cta{position:relative;justify-self:end;height:38px;padding:0 18px;font-size:14px;font-weight:500;color:var(--fg);
   background:linear-gradient(180deg,rgba(255,176,0,.12),rgba(255,176,0,.04)),rgba(11,13,17,.5);
   box-shadow:inset 0 0 0 1px rgba(255,176,0,.26),inset 0 1px 0 rgba(255,226,163,.12)}
+/* the pill stays 38px (34 on a phone) to the eye; its hit area is 44px tall */
+.nav-cta::before{content:"";position:absolute;inset-inline:-4px;top:50%;height:44px;transform:translateY(-50%)}
 .nav-cta .orb{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none;transition:opacity .45s var(--ease-out)}
 .nav-cta .orb rect{stroke:var(--signal);stroke-linecap:round;stroke-width:1.4}
 .nav-cta .orb .hd{stroke:#FFE7B0;stroke-width:2.2}
-.nav-cta:hover{color:#14120D}
-.nav-cta:hover .orb{opacity:0}
+@media (hover:hover) and (pointer:fine){.nav-cta:hover{color:#14120D}.nav-cta:hover .orb{opacity:0}}
 
 /* ===== the film: one continuous take behind the whole page (drafts/film/) =====
    A fixed canvas under every section; the scroll picks the frame. The shade keeps the copy legible:
@@ -232,9 +249,12 @@ h1 span{display:block}
 .reel-play{position:absolute;left:50%;top:50%;width:72px;height:72px;margin:-36px 0 0 -36px;border-radius:50%;display:grid;place-items:center;
   background:rgba(11,13,17,.5);box-shadow:inset 0 0 0 1px rgba(255,176,0,.7);color:#FFD27A;opacity:0;transform:scale(.9);transition:opacity .45s var(--ease-out),transform .45s var(--ease-out),background .45s var(--ease-out)}
 .reel-play svg{width:26px;height:26px;fill:currentColor;margin-left:3px}
-.reel:hover .reel-frame,.reel:focus-visible .reel-frame{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,176,0,.45),0 60px 100px -40px rgba(0,0,0,.95)}
-.reel:hover .reel-play,.reel:focus-visible .reel-play,.reel.is-still .reel-play{opacity:1;transform:none}
-.reel:hover .reel-play{background:var(--signal);color:#14120D}
+.reel:focus-visible .reel-frame{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,176,0,.45),0 60px 100px -40px rgba(0,0,0,.95)}
+.reel:focus-visible .reel-play,.reel.is-still .reel-play{opacity:1;transform:none}
+@media (hover:hover) and (pointer:fine){
+  .reel:hover .reel-frame{transform:translateY(-4px);box-shadow:inset 0 0 0 1px rgba(255,176,0,.45),0 60px 100px -40px rgba(0,0,0,.95)}
+  .reel:hover .reel-play{opacity:1;transform:none;background:var(--signal);color:#14120D}
+}
 .reel:focus-visible{outline:none}.reel:focus-visible .reel-frame{outline:2px solid var(--signal);outline-offset:4px}
 .reel-cap{display:flex;flex-direction:column;gap:3px;margin-top:16px;font-size:13px;line-height:1.35;color:var(--fg-3);font-weight:500}
 .reel-cap b{font-weight:400;font-size:15px;color:var(--fg)}
@@ -251,11 +271,14 @@ h1 span{display:block}
 .wthumb img{width:100%;height:100%;object-fit:cover}
 .wthumb::after{content:"";position:absolute;inset:0;background:rgba(11,13,17,.35) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M16 12 9.5 16V8z' fill='%23FFD27A'/%3E%3C/svg%3E") center/18px no-repeat}
 .wdur{margin-inline-start:auto;font-size:13px;color:var(--fg-3);letter-spacing:.04em}
-.watch:hover .wdur{color:inherit}
+@media (hover:hover) and (pointer:fine){.watch:hover .wdur{color:inherit}}
 .watch-link{display:flex;width:max-content;align-items:center;gap:10px;margin:22px 0 0;padding:0 0 4px;border:0;background-color:transparent;font-size:15px}
 .watch-link svg{width:20px;height:20px;fill:none;stroke:var(--signal);stroke-width:1.5}
 .watch-link svg path{fill:var(--signal);stroke:none}
 .watch-link + .wa{margin-top:14px}
+/* text links that stand alone (the film, WhatsApp, the accessibility statement): a 44px-tall hit area around the line */
+.watch-link,.wa,.foot-links a,.brand{position:relative}
+.watch-link::before,.wa::before,.foot-links a::before,.brand::before{content:"";position:absolute;inset-inline:-4px;top:50%;height:44px;transform:translateY(-50%)}
 
 .theater{position:fixed;inset:0;z-index:2147483002;display:grid;place-items:center;padding:clamp(16px,3vh,32px);background:rgba(7,9,12,.94);overscroll-behavior:contain}
 .theater[hidden]{display:none}
@@ -276,7 +299,7 @@ html.th-open{overflow:hidden}
 @media (prefers-reduced-motion:reduce){.theater.is-loading .th-load::before{animation:none}}
 .th-ctrl{position:absolute;top:14px;left:14px;display:flex;gap:8px;z-index:2}
 .th-btn{width:44px;height:44px;border:0;border-radius:50%;display:grid;place-items:center;background:rgba(11,13,17,.58);color:var(--fg);box-shadow:inset 0 0 0 1px var(--line-2);cursor:pointer;transition:background .3s,color .3s}
-.th-btn:hover{background:rgba(243,241,236,.94);color:#14120D}
+@media (hover:hover) and (pointer:fine){.th-btn:hover{background:rgba(243,241,236,.94);color:#14120D}}
 .th-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .th-btn .spk{fill:currentColor;stroke:none}
 .th-mute .off,.th-mute[aria-pressed="true"] .on{display:none}.th-mute[aria-pressed="true"] .off{display:inline}
@@ -360,7 +383,7 @@ html.a11y-still .reel-frame{transition:none}
 .lines .trunk{stroke:var(--signal);stroke-width:2.5;stroke-linecap:round}
 .rides{list-style:none;margin:0;padding:0;position:relative;height:364px}
 .rides li{position:absolute;inset-inline:0;transform:translateY(-50%);background:var(--panel);border:1px solid var(--line);border-radius:var(--r-md);padding:11px 14px;display:flex;justify-content:space-between;align-items:center;gap:12px;cursor:default;transition:border-color var(--t-fast),background var(--t-fast)}
-.rides li:hover,.rides li.hot{border-color:rgba(255,176,0,.6);background:rgba(20,23,29,.9)}
+.rides li.hot{border-color:rgba(255,176,0,.6);background:rgba(20,23,29,.9)}
 .rides b{display:block;font-weight:500;font-size:15px}.rides small{color:var(--fg-3);font-size:12px}
 .rides .cnt{font-weight:200;font-size:34px;line-height:.8;color:var(--signal)}
 .board.focus .reqs li:not(.hot){opacity:.25}.board.focus .lines .req:not(.hot){opacity:.1}
@@ -509,7 +532,7 @@ html.a11y-still .reel-frame{transition:none}
 html.done-open{overflow:hidden}
 .done-card{position:relative;width:min(100%,520px);max-height:calc(100svh - 32px);overflow:auto;text-align:center;background:var(--panel-solid);border:1px solid var(--line-2);border-radius:24px;padding:clamp(30px,5vw,44px) clamp(22px,4vw,36px) clamp(28px,4vw,36px);color:var(--fg);box-shadow:inset 0 1px 0 rgba(255,176,0,.3),0 40px 90px -30px rgba(0,0,0,.85)}
 .done-x{position:absolute;top:12px;left:12px;width:40px;height:40px;border:0;border-radius:50%;background:transparent;color:var(--fg-3);font:300 26px/1 var(--sans);cursor:pointer;transition:color var(--t-fast),background var(--t-fast)}
-.done-x:hover{color:var(--fg);background:rgba(243,241,236,.08)}
+@media (hover:hover) and (pointer:fine){.done-x:hover{color:var(--fg);background:rgba(243,241,236,.08)}}
 .done-x:focus-visible,.done-close:focus-visible{outline:2px solid var(--signal);outline-offset:3px}
 .done-mark{position:relative;width:132px;height:56px;direction:ltr;margin:6px auto 26px}
 .dm-line{position:absolute;left:0;top:26px;width:78px;height:4px;border-radius:2px;background:var(--signal);transform-origin:0 50%}
@@ -725,7 +748,7 @@ html.kobi-open .kobi-say{display:none}
 html.a11y-still .kobi-robot *{animation:none!important;transition:none!important}
 .a11y{position:fixed;right:24px;bottom:24px;z-index:2147483000;font:400 16px/1.4 "IBM Plex Sans Hebrew",Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;direction:rtl;color:#F3F1EC}
 .a11y-fab{display:grid;place-items:center;width:52px;height:52px;padding:0;border:1.5px solid #FFB000;border-radius:50%;background:#0B0D11;color:#FFB000;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.4);transition:transform 160ms ease}
-.a11y-fab:hover{transform:scale(1.06)}
+@media (hover:hover) and (pointer:fine){.a11y-fab:hover{transform:scale(1.06)}}
 .a11y-fab:focus-visible,.a11y-panel button:focus-visible,.a11y-panel a:focus-visible{outline:2px solid #FFB000;outline-offset:3px}
 .a11y-fab svg{width:28px;height:28px}
 .a11y-panel{position:absolute;right:0;bottom:64px;width:min(320px,calc(100vw - 32px));max-height:calc(100vh - 200px);overflow:auto;padding:18px;border:1px solid rgba(243,241,236,.2);border-radius:20px;background:#12151B;box-shadow:0 24px 60px rgba(0,0,0,.55)}
@@ -741,16 +764,18 @@ html.a11y-still .kobi-robot *{animation:none!important;transition:none!important
 .a11y-size button:disabled{opacity:.35;cursor:default}
 .a11y-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .a11y-opt{min-height:60px;padding:10px 8px;border:1px solid rgba(243,241,236,.14);border-radius:14px;background:rgba(243,241,236,.04);color:#F3F1EC;font:400 14px/1.3 inherit;cursor:pointer;text-align:center;transition:border-color 160ms ease}
-.a11y-opt:hover{border-color:rgba(243,241,236,.35)}
+@media (hover:hover) and (pointer:fine){.a11y-opt:hover{border-color:rgba(243,241,236,.35)}}
 .a11y-opt[aria-pressed="true"]{border-color:#FFB000;background:#FFB000;color:#0B0D11;font-weight:500}
 .a11y-foot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;font-size:14px}
 .a11y-reset{padding:8px 14px;border:1px solid rgba(243,241,236,.35);border-radius:999px;background:transparent;color:#F3F1EC;font:500 14px/1 inherit;cursor:pointer}
 .a11y-foot a{color:#F3F1EC;text-decoration:underline;text-underline-offset:3px}
+/* touch: the panel's small round buttons and the success card's close grow to 44px */
+@media (pointer:coarse){.a11y-x,.a11y-size button,.done-x{width:44px;height:44px}.a11y-size div{gap:10px}.a11y-reset{min-height:44px}}
 @media (max-width:767px){.a11y{right:16px;bottom:16px}.a11y-fab{width:48px;height:48px}
   html.kobi-open .a11y{opacity:0;visibility:hidden;pointer-events:none}} /* Kobi fills the phone's screen; the button returns when it closes */
 /* small phones (360-399px): the two round buttons are smaller and closer to the corners, so they no longer cover the
    buttons in the product mockups (the real Kobi bubble gets the same in its own rules, below) */
-/* phone: while the end of the form (consents, the button, the privacy note) passes the bottom of the screen, the two
+/* phone: while any part of the form (its fields, consents, the button, the privacy note) passes the bottom of the screen, the two
    corner buttons step down out of its way (transform/opacity only), and come back as soon as it moves on */
 @media (max-width:767px){
   .a11y,.kobi-fab,.kobi-say,.bpChatContainer{transition:transform .35s var(--ease-out),opacity .35s var(--ease-out)}
@@ -1027,11 +1052,11 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
   </div>
 </footer>
 <script>
-/* phone: the corner buttons (Kobi, accessibility) step aside while the end of the form crosses the bottom band of the
-   screen, so they never cover the consents, the button or the privacy note (CSS: html.corners-away) */
+/* phone: the corner buttons (Kobi, accessibility) step aside while any part of the form (its fields, the consents, the
+   button, the privacy note) crosses the bottom band of the screen, so they never cover it (CSS: html.corners-away) */
 (function(){
   if (!('IntersectionObserver' in window)) return;
-  var els = document.querySelectorAll('#lead-form .consents, #lead-form .submit, #lead-form .legal'), on = new Set();
+  var els = document.querySelectorAll('#lead-form .tk-head, #lead-form .field, #lead-form legend, #lead-form .consents, #lead-form .submit, #lead-form .legal'), on = new Set();
   var io = new IntersectionObserver(function(es){
     es.forEach(function(e){ if (e.isIntersecting) on.add(e.target); else on.delete(e.target); });
     document.documentElement.classList.toggle('corners-away', on.size > 0);
@@ -1383,7 +1408,7 @@ var WHATSAPP_TEXT = 'היי, אשמח לשמוע עוד על SmartKav';
       var cell = cells[i], now = cell.lastElementChild; if (now.textContent === c) return;
       $$('.out', cell).forEach(function(o){ o.remove(); });
       now.className = 'out'; var nx = document.createElement('span'); nx.className = 'in'; nx.textContent = c; cell.appendChild(nx);
-      setTimeout(function(){ now.remove(); }, 600);
+      setTimeout(function(){ now.remove(); }, 320);
     });
   }
   setClock(nclock.textContent);
@@ -1459,7 +1484,10 @@ var WHATSAPP_TEXT = 'היי, אשמח לשמוע עוד על SmartKav';
     var gap = svg.getBoundingClientRect().left - rides.getBoundingClientRect().right;
     TY.forEach(function(y, r){ var p = document.createElementNS(NS, 'path'); p.setAttribute('class', 'trunk'); p.dataset.r = r; p.setAttribute('d', 'M ' + mx + ' ' + y + ' H ' + (-gap + 2)); svg.appendChild(p); });
   }
-  drawLines(); addEventListener('resize', function(){ clearTimeout(drawLines.t); drawLines.t = setTimeout(drawLines, 150); });
+  // on resize the lines are redrawn; on a desktop with motion the drawing animation is rebuilt with them (relines)
+  // (only for a new width: the lines depend on nothing else, and a tablet's address bar resizes the height alone)
+  var relines = drawLines, linesW = innerWidth;
+  drawLines(); addEventListener('resize', function(){ if (innerWidth === linesW) return; clearTimeout(drawLines.t); drawLines.t = setTimeout(function(){ linesW = innerWidth; relines(); }, 150); });
   function focus(r){ board.classList.toggle('focus', r != null); $$('[data-r]', board).forEach(function(el){ el.classList.toggle('hot', r != null && el.dataset.r == r); }); }
   $$('li', rides).forEach(function(li){ li.addEventListener('mouseenter', function(){ focus(li.dataset.r); }); li.addEventListener('mouseleave', function(){ focus(null); }); });
 
@@ -1565,7 +1593,7 @@ var WHATSAPP_TEXT = 'היי, אשמח לשמוע עוד על SmartKav';
   })();
 
   /* ---------- motion ---------- */
-  if (REDUCE || !G || !ST) return; // static markup = final state of every scene
+  if (REDUCE || !G || !ST){ document.documentElement.classList.remove('enter'); return; } // static markup = final state of every scene
   G.registerPlugin(ST);
   var mm = G.matchMedia(), DESK = '(min-width: 1024px) and (min-height: 700px)', MOB = '(max-width: 1023px), (max-height: 699px)';
 
@@ -1578,14 +1606,24 @@ var WHATSAPP_TEXT = 'היי, אשמח לשמוע עוד על SmartKav';
     G.ticker.add(function(t){ lenis.raf(t * 1000); }); G.ticker.lagSmoothing(0);
     document.addEventListener('click', function(e){
       var a = e.target.closest && e.target.closest('a[href^="#"]'); if (!a || a.classList.contains('skip') || a.getAttribute('href').length < 2) return;
-      var t = document.querySelector(a.getAttribute('href')); if (!t) return;
-      e.preventDefault(); lenis.scrollTo(t, { offset: -(parseFloat(getComputedStyle(t).scrollMarginTop) || 0), duration: 1.4 });
+      var href = a.getAttribute('href'), t = document.querySelector(href); if (!t) return;
+      // like the browser's own jump, the focus moves to the target once the glide ends, so the keyboard's next Tab goes
+      // on from there (not back from the header). The address is left as it is: a #hash in it would make a reload jump
+      // before the page has laid out its scenes, and land in the wrong place
+      e.preventDefault();
+      lenis.scrollTo(t, { offset: -(parseFloat(getComputedStyle(t).scrollMarginTop) || 0), duration: 1.1, onComplete: function(){
+        if (!t.matches('a[href],button,input,select,textarea,summary,[tabindex]')) t.setAttribute('tabindex', '-1');
+        t.focus({ preventScroll: true });
+      } });
     });
   }
 
-  // hero entrance: words rise, then the city starts moving
-  G.from('.hero h1 span', { yPercent: 30, autoAlpha: 0, duration: 1.4, stagger: .14, ease: 'expo.out', delay: .15 });
-  G.from(['.hero .stamp', '.hero .lede', '.hero .acts', '.reel', '.proof'], { autoAlpha: 0, y: 16, duration: 1.2, stagger: .08, ease: 'expo.out', delay: .45 });
+  // hero entrance: the headline stands from the first paint; the copy around it rises in. It was hidden by CSS
+  // (html.enter) until now, and the class goes in the same task as the tweens set their start, so nothing paints in
+  // between. If the script came after the fallback had already shown it, it stays as it is (no second appearance).
+  var entering = document.documentElement.classList.contains('enter');
+  document.documentElement.classList.remove('enter');
+  if (entering) G.from(['.hero .stamp', '.hero .acts', '.reel', '.proof'], { autoAlpha: 0, y: 16, duration: 1.2, stagger: .08, ease: 'expo.out', delay: .45 });
 
 
   // 22:40 · the flood
@@ -1638,16 +1676,26 @@ var WHATSAPP_TEXT = 'היי, אשמח לשמוע עוד על SmartKav';
   ST.create({ trigger: '#app', start: 'top 75%', end: 'bottom 25%', onToggle: function(s){ s.isActive ? app.play() : app.pause(); } });
 
   // 22:42 · lines draw with the scroll (desktop), names fall into rides (phone)
+  // (a resize redraws the paths, so the drawing is rebuilt on the new ones: before, the new paths showed fully drawn
+  // while the scroll animated the old, detached ones)
   mm.add('(min-width: 1024px)', function(){
-    drawLines();
-    var reqPaths = $$('.lines .req'), trunks = $$('.lines .trunk');
-    reqPaths.concat(trunks).forEach(function(p){ var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
-    var tl = G.timeline({ scrollTrigger: { trigger: '#board', start: 'top 80%', end: 'bottom 55%', scrub: .5 } });
-    tl.fromTo('.reqs li', { autoAlpha: 0, x: 16 }, { autoAlpha: 1, x: 0, stagger: .03, duration: .2 }, 0)
-      .to(reqPaths, { strokeDashoffset: 0, stagger: .025, duration: .5, ease: 'none' }, .15)
-      .to(trunks, { strokeDashoffset: 0, duration: .4, ease: 'none' }, .7)
-      .fromTo('.rides li', { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, stagger: .06, duration: .25 }, .85);
-    return function(){ reqPaths.concat(trunks).forEach(function(p){ p.style.strokeDasharray = p.style.strokeDashoffset = ''; }); };
+    var tl = null, paths = [];
+    // revert, not kill: the timeline's trigger goes and its inline styles are undone (a ride card left at x:-20 otherwise)
+    function kill(){ if (tl){ tl.revert(); tl = null; } }
+    function build(){
+      kill(); drawLines();
+      var reqPaths = $$('.lines .req'), trunks = $$('.lines .trunk'); paths = reqPaths.concat(trunks);
+      paths.forEach(function(p){ var L = p.getTotalLength(); p.style.strokeDasharray = L; p.style.strokeDashoffset = L; });
+      tl = G.timeline({ scrollTrigger: { trigger: '#board', start: 'top 80%', end: 'bottom 55%', scrub: .5 } });
+      tl.fromTo('.reqs li', { autoAlpha: 0, x: 16 }, { autoAlpha: 1, x: 0, stagger: .03, duration: .2 }, 0)
+        .to(reqPaths, { strokeDashoffset: 0, stagger: .025, duration: .5, ease: 'none' }, .15)
+        .to(trunks, { strokeDashoffset: 0, duration: .4, ease: 'none' }, .7)
+        .fromTo('.rides li', { autoAlpha: 0, x: -20 }, { autoAlpha: 1, x: 0, stagger: .06, duration: .25 }, .85);
+      // a rebuild lands straight on the scroll's place (no redrawing in front of the reader)
+      if (tl.scrollTrigger) tl.progress(tl.scrollTrigger.progress);
+    }
+    build(); relines = build;
+    return function(){ relines = drawLines; kill(); paths.forEach(function(p){ p.style.strokeDasharray = p.style.strokeDashoffset = ''; }); };
   });
   mm.add('(max-width: 1023px)', function(){
     var cs = $$('li', chips);
@@ -1978,7 +2026,7 @@ window.__skKobiLife = function(btn){
 })();
 </script>
 <script>
-/* Kobi sits bottom-right; the accessibility button takes bottom-left. The widget renders inside an open shadow root,
+/* Kobi sits bottom-left; the accessibility button takes bottom-right. The widget renders inside an open shadow root,
    so the rules are added there once it appears. */
 (function(){
   var css = ''
@@ -2065,13 +2113,26 @@ window.__skKobiLife = function(btn){
      '@media (prefers-reduced-motion:reduce){.bpMessageContainer,.bpStartersItem,.bpHeaderContentDescription::before{animation:none!important}}',
      '.bpFab{box-shadow:0 0 0 1.5px rgba(255,176,0,.7),0 10px 26px -10px rgba(0,0,0,.7)!important}'
     ].join('');
-  // checked every frame (a cheap lookup) from the moment Kobi starts loading, so the style is in before the greeting card
-  // can paint; for up to 60s
-  var t0 = 0;
-  window.__skKobiStyle = function(){ if (t0) return; t0 = Date.now(); look(); };
+  // from the moment Kobi starts loading, the page watches for his widget to be added (no time limit, so a slow network
+  // never leaves him unstyled, and no lookup on every frame), and styles it in the same moment, before it can paint
+  var started = false, styled = false, mo = null, tries = 0;
+  window.__skKobiStyle = function(){
+    if (started) return; started = true;
+    if (look()) return;
+    if (window.MutationObserver){
+      mo = new MutationObserver(function(){ if (look() && mo){ mo.disconnect(); mo = null; } });
+      mo.observe(document.body, { childList: true, subtree: true });
+      // if the chat never comes (blocked, or the service is down), the watch ends after three minutes
+      setTimeout(function(){ if (mo){ mo.disconnect(); mo = null; } }, 180000);
+    }
+  };
   function look(){
+    if (styled) return true;
     var host = document.querySelector('.bpChatContainer #fab-root'), sr = host && host.shadowRoot;
+    // the host can arrive a moment before its shadow root: a few frames' grace for that moment only
+    if (host && !sr){ if (!look.wait && tries++ < 120){ look.wait = requestAnimationFrame(function(){ look.wait = 0; look(); }); } return false; }
     if(sr){
+      styled = true; if (mo){ mo.disconnect(); mo = null; }
       var s = document.createElement('style'); s.setAttribute('data-sk', ''); s.textContent = css; sr.appendChild(s);
       document.documentElement.classList.add('kobi-ready'); // the chat is up; the robot keeps his place and opens it
       var fabEl = function(){ return sr.querySelector('.bpFabImage') || sr.querySelector('.bpFab'); };
@@ -2095,9 +2156,9 @@ window.__skKobiLife = function(btn){
         if (typing && k.state !== 'type') k.set('type'); else if (!typing && k.state === 'type') k.set('idle');
       };
       new MutationObserver(mark).observe(sr, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] }); mark();
-      return;
+      return true;
     }
-    if(Date.now() - t0 < 60000) requestAnimationFrame(look);
+    return false;
   }
 })();
 </script>
