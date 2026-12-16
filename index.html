@@ -774,6 +774,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
 /* the live page: form failure, footer links */
 .fail{padding:12px 16px;border:1px solid rgba(229,84,78,.55);border-radius:12px;background:rgba(229,84,78,.1);color:#FF9A94;font-size:14.5px;font-weight:400}
 .submit[disabled]{opacity:.7;cursor:progress}
+.foot-links{display:flex;flex-wrap:wrap;gap:6px 20px}
 .foot-links a{color:var(--paper);text-decoration:underline;text-underline-offset:4px}
 </style>
 </head>
@@ -1010,7 +1011,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
           <label class="consent" for="f-consent"><input id="f-consent" name="marketing_consent" type="checkbox"><span class="box" aria-hidden="true"></span><span>אני מאשר/ת קבלת עדכונים ותוכן שיווקי מ-<bdi dir="ltr" translate="no">SmartKav</bdi> בדוא״ל ובנייד. אפשר להסיר בכל עת. <span class="opt">(רשות)</span></span></label>
         </div>
         <button class="btn submit" type="submit" aria-describedby="privacy-note"><span class="btn-label">תאמו הדגמה</span></button>
-        <p class="legal" id="privacy-note">מסירת הפרטים אינה חובה לפי חוק. הפרטים יישמרו אצל <bdi dir="ltr" translate="no">SmartKav</bdi> ואצל ספקי שירות מטעמה, וישמשו ליצירת קשר ולתיאום ההדגמה, ולדיוור רק אם אישרתם זאת. אפשר לבקש בכל עת לעיין בפרטים, לתקן אותם או למחוק אותם.</p>
+        <p class="legal" id="privacy-note">מסירת הפרטים אינה חובה לפי חוק. הפרטים יישמרו אצל <bdi dir="ltr" translate="no">SmartKav</bdi> ואצל ספקי שירות מטעמה, וישמשו ליצירת קשר ולתיאום ההדגמה, ולדיוור רק אם אישרתם זאת. אפשר לבקש בכל עת לעיין בפרטים, לתקן אותם או למחוק אותם. <a href="privacy.html">מדיניות הפרטיות</a></p>
       </form>
       <div class="form success" id="success" hidden><strong class="s-text" tabindex="-1">תודה, קיבלנו.</strong><p>נציג מטעמנו יחזור אליכם בהקדם לתיאום הדגמה.</p></div>
     </div>
@@ -1022,7 +1023,7 @@ html.a11y-cursor,html.a11y-cursor *{cursor:url("data:image/svg+xml,%3Csvg xmlns=
 <footer class="foot dark">
   <div class="wrap">
     <a class="brand" href="#top" dir="ltr"><svg viewBox="0 0 92 40" aria-hidden="true"><line x1="6" y1="20" x2="62" y2="20"/><circle cx="74" cy="20" r="12"/></svg><span>Smart<b>Kav</b></span></a>
-    <nav class="foot-links" aria-label="קישורים בתחתית הדף"><a href="accessibility.html">הצהרת נגישות</a></nav>
+    <nav class="foot-links" aria-label="קישורים בתחתית הדף"><a href="privacy.html">מדיניות פרטיות</a><a href="accessibility.html">הצהרת נגישות</a></nav>
     <span>© <bdi dir="ltr" translate="no">SmartKav</bdi> · אלון ברגר</span>
   </div>
 </footer>
