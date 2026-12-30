@@ -6,7 +6,7 @@
 <title>הצהרת נגישות · SmartKav</title>
 <meta name="description" content="הצהרת הנגישות של דף SmartKav: מה הונגש, מה עדיין לא, ולמי פונים בנושא נגישות.">
 <meta name="theme-color" content="#0B0D11">
-<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1116'/%3E%3Cpath d='M10 32H24' stroke='%23FFB000' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='32' r='12' fill='none' stroke='%23FFB000' stroke-width='5'/%3E%3C/svg%3E">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230E1116'/%3E%3Cpath d='M10 32H24' stroke='%23FFC81E' stroke-width='5' stroke-linecap='round'/%3E%3Ccircle cx='40' cy='32' r='12' fill='none' stroke='%23FFC81E' stroke-width='5'/%3E%3C/svg%3E">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -17,7 +17,7 @@
   --ink:#0B0D11; --ink-2:#12151B;
   --fg:#F3F1EC; --fg-2:rgba(243,241,236,.8); --fg-3:rgba(243,241,236,.62);
   --line:rgba(218,226,240,.12); --line-2:rgba(218,226,240,.22);
-  --signal:#FFB000;
+  --signal:#FFB000; --logo:#FFC81E;
   --sans:"IBM Plex Sans Hebrew",Heebo,system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
   --gut:clamp(20px,5vw,88px);
 }
@@ -35,7 +35,7 @@ a:hover{text-decoration-color:var(--fg)}
 .top{position:sticky;top:0;z-index:5;background:rgba(11,13,17,.86);border-bottom:1px solid var(--line)}
 .top .bar{max-width:1360px;margin:0 auto;padding:0 var(--gut);height:68px;display:flex;align-items:center;justify-content:space-between;gap:16px}
 .brand{display:flex;align-items:center;gap:9px;color:var(--fg);text-decoration:none;font-weight:500;font-size:16px;letter-spacing:.01em}
-.brand svg{width:32px;height:15px}.brand line{stroke:var(--signal);stroke-width:5;stroke-linecap:round}.brand circle{fill:none;stroke:var(--signal);stroke-width:5}
+.brand svg{width:32px;height:15px}.brand line{stroke:var(--logo);stroke-width:5;stroke-linecap:round}.brand circle{fill:none;stroke:var(--logo);stroke-width:5}
 .back{display:inline-flex;align-items:center;height:38px;padding:0 18px;border-radius:999px;background:var(--fg);color:var(--ink);font-size:14px;font-weight:500;text-decoration:none}
 .back:hover{background:#fff}
 /* the statement: one reading column */
